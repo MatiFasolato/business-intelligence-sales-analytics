@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    ```
+    <title>Business Intelligence & Sales Analytics</title>
+
+    <meta name="description"
+        content="Proyecto de Business Intelligence desarrollado con Salesforce y Power BI para transformar datos comerciales en conocimiento accionable.">
+
+    <style>
+        /* =========================
+       RESET & GLOBAL
+    ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                Roboto, Helvetica, Arial, sans-serif;
+            background: #0b1120;
+            color: #e5e7eb;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+
+        /* =========================
+       NAVBAR
+    ========================= */
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(11, 17, 32, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        .nav-links a {
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+
+        /* =========================
+       HERO
+    ========================= */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(circle at 80% 20%,
+                    rgba(37, 99, 235, 0.25),
+                    transparent 35%),
+                radial-gradient(circle at 20% 80%,
+                    rgba(14, 165, 233, 0.12),
+                    transparent 30%);
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: auto;
+            padding: 120px 30px 80px;
+            width: 100%;
+        }
+
+        .eyebrow {
+            color: #60a5fa;
+            text-transform: uppercase;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(42px, 7vw, 78px);
+            line-height: 1.05;
+            max-width: 850px;
+            margin-bottom: 25px;
+            color: #ffffff;
+        }
+
+        .hero-description {
+            max-width: 700px;
+            font-size: 20px;
+            color: #9ca3af;
+            margin-bottom: 35px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.25s;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border-color: #374151;
+            color: #d1d5db;
+        }
+
+        .btn-secondary:hover {
+            background: #111827;
+        }
+
+
+        /* =========================
+       GENERAL
+    ========================= */
+
+        section {
+            padding: 100px 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section-label {
+            color: #60a5fa;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: 38px;
+            line-height: 1.2;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .section-intro {
+            max-width: 750px;
+            color: #9ca3af;
+            margin-bottom: 50px;
+            font-size: 17px;
+        }
+
+
+        /* =========================
+       PROJECT
+    ========================= */
+
+        .project {
+            background: #0f172a;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .card h3 {
+            color: #ffffff;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #9ca3af;
+        }
+
+
+        /* =========================
+       DATA FLOW
+    ========================= */
+
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 45px;
+        }
+
+        .flow-item {
+            background: #111827;
+            border: 1px solid #263244;
+            padding: 18px 22px;
+            border-radius: 10px;
+            font-weight: 600;
+            color: #dbeafe;
+        }
+
+        .arrow {
+            color: #60a5fa;
+            font-size: 22px;
+        }
+
+
+        /* =========================
+       ARCHITECTURE
+    ========================= */
+
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .architecture-card {
+            background: #111827;
+            border: 1px solid #1f2937;
+            padding: 25px 18px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .architecture-card h3 {
+            color: #ffffff;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .architecture-card p {
+            color: #9ca3af;
+            font-size: 13px;
+        }
+
+
+        /* =========================
+       MODEL
+    ========================= */
+
+        .model {
+            background: #0f172a;
+        }
+
+        .model-image {
+            margin-top: 40px;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .model-image img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: auto;
+        }
+
+
+        /* =========================
+       SPRINTS
+    ========================= */
+
+        .sprints {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .sprint {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 14px;
+            padding: 30px;
+            overflow: hidden;
+        }
+
+        .sprint-header {
+            margin-bottom: 25px;
+        }
+
+        .sprint-number {
+            color: #60a5fa;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .sprint h3 {
+            color: #ffffff;
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .sprint-description {
+            color: #9ca3af;
+            margin-bottom: 25px;
+            max-width: 800px;
+        }
+
+        .sprint-content {
+            display: grid;
+            grid-template-columns: 1fr 1.7fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .sprint ul {
+            list-style: none;
+            color: #9ca3af;
+        }
+
+        .sprint li {
+            margin-bottom: 10px;
+        }
+
+        .sprint li::before {
+            content: "→ ";
+            color: #60a5fa;
+            font-weight: bold;
+        }
+
+        .dashboard-preview {
+            background: #020617;
+            border: 1px solid #263244;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .dashboard-preview:hover {
+            transform: translateY(-4px);
+            border-color: #2563eb;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .dashboard-preview img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .dashboard-caption {
+            padding: 12px 15px;
+            color: #9ca3af;
+            font-size: 13px;
+            text-align: center;
+            background: #0b1120;
+        }
+
+
+        /* =========================
+       KPIs
+    ========================= */
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .kpi {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .kpi-value {
+            color: #60a5fa;
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .kpi-label {
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+
+        /* =========================
+       DOCUMENTATION
+    ========================= */
+
+        .documentation {
+            background: #0f172a;
+        }
+
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .doc-card {
+            display: block;
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            padding: 30px;
+            transition: 0.25s;
+        }
+
+        .doc-card:hover {
+            transform: translateY(-4px);
+            border-color: #2563eb;
+        }
+
+        .doc-card h3 {
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .doc-card p {
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+
+        /* =========================
+       FOOTER
+    ========================= */
+
+        footer {
+            border-top: 1px solid #1f2937;
+            padding: 50px 30px;
+            text-align: center;
+            color: #6b7280;
+        }
+
+        footer strong {
+            color: #d1d5db;
+        }
+
+
+        /* =========================
+       RESPONSIVE
+    ========================= */
+
+        @media (max-width: 900px) {
+
+            .architecture-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .kpis {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sprint-content {
+                grid-template-columns: 1fr;
+            }
+
+            .docs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            section {
+                padding: 75px 20px;
+            }
+
+            .hero-content {
+                padding: 120px 20px 70px;
+            }
+
+            .architecture-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .kpis {
+                grid-template-columns: 1fr;
+            }
+
+            .flow {
+                flex-direction: column;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+            }
+
+            .sprint {
+                padding: 20px;
+            }
+        }
+    </style>
+    ```
+
+</head>
+
+<body>
+
+    <!-- =========================
+     NAVIGATION
+========================= -->
+
+    <nav>
+
+        ```
+        <div class="nav-container">
+
+            <div class="logo">
+                BI & Sales Analytics
+            </div>
+
+            <div class="nav-links">
+
+                <a href="#project">
+                    Proyecto
+                </a>
+
+                <a href="#architecture">
+                    Arquitectura
+                </a>
+
+                <a href="#model">
+                    Modelo
+                </a>
+
+                <a href="#sprints">
+                    Sprints
+                </a>
+
+                <a href="#documentation">
+                    Documentación
+                </a>
+
+            </div>
+
+        </div>
+        ```
+
+    </nav>
+
+    <!-- =========================
+     HERO
+========================= -->
+
+    <header class="hero">
+
+        ```
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                Business Intelligence · Power BI · Salesforce
+            </div>
+
+            <h1>
+                Del dato al conocimiento.
+            </h1>
+
+            <p class="hero-description">
+                Una solución integral de Business Intelligence que transforma
+                datos comerciales provenientes de Salesforce en información
+                estratégica para la toma de decisiones.
+            </p>
+
+            <div class="buttons">
+
+                <a class="btn btn-primary" href="#project">
+                    Explorar proyecto
+                </a>
+
+                <a class="btn btn-secondary"
+                    href="https://github.com/MatiFasolato/business-intelligence-sales-analytics" target="_blank">
+                    Ver repositorio
+                </a>
+
+            </div>
+
+        </div>
+        ```
+
+    </header>
+
+    <!-- =========================
+     PROJECT
+========================= -->
+
+    <section id="project" class="project">
+
+        ```
+        <div class="container">
+
+            <div class="section-label">
+                El proyecto
+            </div>
+
+            <h2>
+                De los datos operativos a las decisiones estratégicas.
+            </h2>
+
+            <p class="section-intro">
+                El proyecto surge de la necesidad de transformar información
+                dispersa del área comercial en conocimiento accionable.
+                Mediante una arquitectura de datos integrada y el desarrollo
+                de tableros interactivos, se construyó una solución orientada
+                al análisis descriptivo, diagnóstico y predictivo.
+            </p>
+
+            <div class="project-grid">
+
+                <div class="card">
+
+                    <h3>
+                        🎯 Objetivo
+                    </h3>
+
+                    <p>
+                        Diseñar e implementar una solución de Business Intelligence
+                        capaz de centralizar, transformar y analizar información
+                        comercial para apoyar una gestión basada en datos.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>
+                        📊 Alcance
+                    </h3>
+
+                    <p>
+                        El análisis contempla oportunidades comerciales,
+                        ventas, productos, regiones, vendedores, objetivos
+                        y proyecciones para obtener una visión integral
+                        del desempeño del negocio.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+        ```
+
+    </section>
+
+    <!-- =========================
+     DATA FLOW
+========================= -->
+
+    <section>
+
+        ```
+        <div class="container">
+
+            <div class="section-label">
+                Del dato al conocimiento
+            </div>
+
+            <h2>
+                El recorrido de la información.
+            </h2>
+
+            <p class="section-intro">
+                El proyecto integra diferentes etapas de procesamiento para
+                convertir datos operativos en información útil para la toma
+                de decisiones.
+            </p>
+
+            <div class="flow">
+
+                <div class="flow-item">
+                    Salesforce
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="flow-item">
+                    Integración
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="flow-item">
+                    Power Query
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="flow-item">
+                    Modelo de datos
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="flow-item">
+                    Power BI
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="flow-item">
+                    Insights
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="flow-item">
+                    Decisiones
+                </div>
+
+            </div>
+
+        </div>
+        ```
+
+    </section>
+
+    <!-- =========================
+     ARCHITECTURE
+========================= -->
+
+    <section id="architecture" class="project">
+
+        ```
+        <div class="container">
+
+            <div class="section-label">
+                Arquitectura
+            </div>
+
+            <h2>
+                Una arquitectura orientada al análisis.
+            </h2>
+
+            <p class="section-intro">
+                Cada componente cumple una función específica dentro del
+                flujo de Business Intelligence, desde la extracción de los
+                datos hasta su visualización y análisis.
+            </p>
+
+            <div class="architecture-grid">
+
+                <div class="architecture-card">
+
+                    <h3>
+                        Salesforce
+                    </h3>
+
+                    <p>
+                        Fuente de datos comerciales y operativos.
+                    </p>
+
+                </div>
+
+                <div class="architecture-card">
+
+                    <h3>
+                        SharePoint / Excel
+                    </h3>
+
+                    <p>
+                        Centralización e integración de información.
+                    </p>
+
+                </div>
+
+                <div class="architecture-card">
+
+                    <h3>
+                        Power Query
+                    </h3>
+
+                    <p>
+                        Procesos de extracción, transformación y carga.
+                    </p>
+
+                </div>
+
+                <div class="architecture-card">
+
+                    <h3>
+                        Modelo relacional
+                    </h3>
+
+                    <p>
+                        Organización de hechos y dimensiones.
+                    </p>
+
+                </div>
+
+                <div class="architecture-card">
+
+                    <h3>
+                        Power BI + DAX
+                    </h3>
+
+                    <p>
+                        KPIs, análisis y visualización interactiva.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+        ```
+
+    </section>
+
+    <!-- =========================
+     DATA MODEL
+========================= -->
+
+    <section id="model" class="model">
+
+        ```
+        <div class="container">
+
+            <div class="section-label">
+                Modelo de datos
+            </div>
+
+            <h2>
+                La estructura detrás de los dashboards.
+            </h2>
+
+            <p class="section-intro">
+                La solución se construye sobre un modelo de datos que integra
+                tablas de hechos y dimensiones para permitir un análisis
+                consistente de las oportunidades, productos, vendedores,
+                cuentas, objetivos y variables temporales y geográficas.
+            </p>
+
+            <div class="model-image">
+
+                <img src="documentation/data_model.png" alt="Modelo relacional del proyecto de Business Intelligence">
+
+            </div>
+
+        </div>
+        ```
+
+    </section>
+
+    <!-- =========================
+     SPRINTS
+========================= -->
+
+    <section id="sprints">
+
+        ```
+        <div class="container">
+
+            <div class="section-label">
+                Metodología
+            </div>
+
+            <h2>
+                Tres etapas para entender y anticipar el negocio.
+            </h2>
+
+            <p class="section-intro">
+                El proyecto se desarrolló mediante una metodología ágil,
+                organizada en tres Sprints que evolucionan desde el análisis
+                descriptivo hacia el diagnóstico y la proyección.
+            </p>
+
+
+            <div class="sprints">
+
+
+                <!-- SPRINT 1 -->
+
+                <div class="sprint">
+
+                    <div class="sprint-header">
+
+                        <div class="sprint-number">
+                            Sprint 01 · Descriptivo
+                        </div>
+
+                        <h3>
+                            ¿Qué está pasando?
+                        </h3>
+
+                        <p class="sprint-description">
+                            Construcción de una visión general del negocio
+                            mediante el análisis de oportunidades, ventas,
+                            regiones y desempeño comercial.
+                        </p>
+
+                    </div>
+
+                    <div class="sprint-content">
+
+                        <div>
+
+                            <ul>
+
+                                <li>
+                                    Oportunidades por país
+                                </li>
+
+                                <li>
+                                    Ventas por producto y servicio
+                                </li>
+
+                                <li>
+                                    Ventas por región
+                                </li>
+
+                                <li>
+                                    Performance de vendedores
+                                </li>
+
+                                <li>
+                                    Oportunidades ganadas vs. perdidas
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                        <div class="dashboard-preview">
+
+                            <img src="assets/sprint-1-dashboard.png" alt="Dashboard correspondiente al Sprint 1">
+
+                            <div class="dashboard-caption">
+                                Dashboard · Análisis descriptivo
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SPRINT 2 -->
+
+                <div class="sprint">
+
+                    <div class="sprint-header">
+
+                        <div class="sprint-number">
+                            Sprint 02 · Diagnóstico
+                        </div>
+
+                        <h3>
+                            ¿Por qué está pasando?
+                        </h3>
+
+                        <p class="sprint-description">
+                            Incorporación de herramientas analíticas para
+                            identificar los productos que impulsan el negocio
+                            y descubrir relaciones de afinidad entre ellos.
+                        </p>
+
+                    </div>
+
+                    <div class="sprint-content">
+
+                        <div>
+
+                            <ul>
+
+                                <li>
+                                    Análisis ABC / Pareto
+                                </li>
+
+                                <li>
+                                    Clasificación de productos
+                                </li>
+
+                                <li>
+                                    Market Basket Analysis
+                                </li>
+
+                                <li>
+                                    Afinidad entre productos
+                                </li>
+
+                                <li>
+                                    Oportunidades de cross-selling
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                        <div class="dashboard-preview">
+
+                            <img src="assets/sprint-2-dashboard.png" alt="Dashboard correspondiente al Sprint 2">
+
+                            <div class="dashboard-caption">
+                                Dashboard · Análisis diagnóstico
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SPRINT 3 -->
+
+                <div class="sprint">
+
+                    <div class="sprint-header">
+
+                        <div class="sprint-number">
+                            Sprint 03 · Predictivo
+                        </div>
+
+                        <h3>
+                            ¿Qué puede pasar?
+                        </h3>
+
+                        <p class="sprint-description">
+                            Incorporación de herramientas de control y
+                            proyección para anticipar el comportamiento
+                            futuro del negocio y apoyar la planificación.
+                        </p>
+
+                    </div>
+
+                    <div class="sprint-content">
+
+                        <div>
+
+                            <ul>
+
+                                <li>
+                                    Cumplimiento de objetivos
+                                </li>
+
+                                <li>
+                                    Ventas reales vs. esperadas
+                                </li>
+
+                                <li>
+                                    Análisis de desvíos
+                                </li>
+
+                                <li>
+                                    Proyección de ventas
+                                </li>
+
+                                <li>
+                                    Planificación estratégica
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                        <div class="dashboard-preview">
+
+                            <img src="assets/sprint-3-dashboard.png" alt="Dashboard correspondiente al Sprint 3">
+
+                            <div class="dashboard-caption">
+                                Dashboard · Análisis predictivo
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+        ```
+
+    </section>
+
+    <!-- =========================
+     KPIs
+========================= -->
+
+    <section class="project">
+
+        ```
+        <div class="container">
+
+            <div class="section-label">
+                Principales indicadores
+            </div>
+
+            <h2>
+                KPIs para monitorear el desempeño comercial.
+            </h2>
+
+            <p class="section-intro">
+                Los indicadores sintetizan el estado del negocio y permiten
+                evaluar el rendimiento comercial desde diferentes perspectivas.
+            </p>
+
+            <div class="kpis">
+
+
+                <div class="kpi">
+
+                    <div class="kpi-value">
+                        USD 831M
+                    </div>
+
+                    <div class="kpi-label">
+                        Monto total de ventas
+                    </div>
+
+                </div>
+
+
+                <div class="kpi">
+
+                    <div class="kpi-value">
+                        55,98%
+                    </div>
+
+                    <div class="kpi-label">
+                        Tasa de conversión
+                    </div>
+
+                </div>
+
+
+                <div class="kpi">
+
+                    <div class="kpi-value">
+                        USD 1,17M
+                    </div>
+
+                    <div class="kpi-label">
+                        Ticket promedio
+                    </div>
+
+                </div>
+
+
+                <div class="kpi">
+
+                    <div class="kpi-value">
+                        600
+                    </div>
+
+                    <div class="kpi-label">
+                        Oportunidades ganadas
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+        ```
+
+    </section>
+
+    <!-- =========================
+     DOCUMENTATION
+========================= -->
+
+    <section id="documentation" class="documentation">
+
+        ```
+        <div class="container">
+
+            <div class="section-label">
+                Documentación
+            </div>
+
+            <h2>
+                Explorar el proyecto.
+            </h2>
+
+            <p class="section-intro">
+                Accedé a la documentación técnica, el informe académico,
+                la presentación y los recursos utilizados para desarrollar
+                la solución de Business Intelligence.
+            </p>
+
+            <div class="docs-grid">
+
+
+                <a class="doc-card" href="documentation/architecture.md">
+
+                    <h3>
+                        🏗️ Arquitectura
+                    </h3>
+
+                    <p>
+                        Flujo de datos, componentes y arquitectura
+                        general de la solución.
+                    </p>
+
+                </a>
+
+
+                <a class="doc-card" href="documentation/data_dictionary.md">
+
+                    <h3>
+                        🗂️ Diccionario de datos
+                    </h3>
+
+                    <p>
+                        Descripción de las tablas, dimensiones,
+                        hechos y variables utilizadas.
+                    </p>
+
+                </a>
+
+
+                <a class="doc-card" href="reports/business_intelligence_report.pdf">
+
+                    <h3>
+                        📄 Informe completo
+                    </h3>
+
+                    <p>
+                        Documentación detallada del desarrollo,
+                        metodología y resultados del proyecto.
+                    </p>
+
+                </a>
+
+
+                <a class="doc-card" href="presentation/business_intelligence_presentation.pdf">
+
+                    <h3>
+                        🎞️ Presentación
+                    </h3>
+
+                    <p>
+                        Presentación utilizada para exponer el proyecto
+                        y sus principales resultados.
+                    </p>
+
+                </a>
+
+
+                <a class="doc-card" href="powerbi/business_intelligence_sales_analytics.pbix">
+
+                    <h3>
+                        📊 Archivo Power BI
+                    </h3>
+
+                    <p>
+                        Archivo fuente utilizado para desarrollar
+                        el modelo y los dashboards.
+                    </p>
+
+                </a>
+
+
+                <a class="doc-card" href="https://github.com/MatiFasolato/business-intelligence-sales-analytics"
+                    target="_blank">
+
+                    <h3>
+                        💻 Repositorio
+                    </h3>
+
+                    <p>
+                        Accedé al repositorio completo y explorá
+                        todos los archivos del proyecto.
+                    </p>
+
+                </a>
+
+
+            </div>
+
+        </div>
+        ```
+
+    </section>
+
+    <!-- =========================
+     FOOTER
+========================= -->
+
+    <footer>
+
+        ```
+        <p>
+            <strong>
+                Business Intelligence & Sales Analytics
+            </strong>
+        </p>
+
+        <p>
+            Taller de Resolución de Problemas II ·
+            Licenciatura en Ciencia de Datos ·
+            Universidad Austral
+        </p>
+
+        <p style="margin-top: 15px;">
+            Fasolato, Matías ·
+            Borrás, Justo ·
+            Tejerina, Wenceslao ·
+            Torregiani, Bautista
+        </p>
+        ```
+
+    </footer>
+
+</body>
+
+</html>
