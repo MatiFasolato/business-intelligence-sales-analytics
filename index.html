@@ -1,1391 +1,1227 @@
 <!DOCTYPE html>
-
-<html lang="es">
+<html lang="es-AR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-     
-    <title>Business Intelligence & Sales Analytics</title>
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description"
-        content="Proyecto de Business Intelligence desarrollado con Salesforce y Power BI para transformar datos comerciales en conocimiento accionable.">
-
+        content="Solución de BI para integrar información comercial de Salesforce, analizar oportunidades y convertirla en indicadores, visualizaciones y proyecciones de negocio.">
+    <title>Inteligencia comercial con Power BI · Matías Fasolato</title>
     <style>
-        /* =========================
-       RESET & GLOBAL
-    ========================= */
+        :root {
+            --ink: #17243a;
+            --muted: #5b6575;
+            --bg: #f7f8fa;
+            --paper: #fff;
+            --line: #dce2e8;
+            --navy: #11213a;
+            --accent: #2e6272;
+            --tint: #e5f0f1;
+            --hero: #eaf0f4
+        }
 
         * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+            box-sizing: border-box
         }
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 92px
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-                Roboto, Helvetica, Arial, sans-serif;
-            background: #0b1120;
-            color: #e5e7eb;
-            line-height: 1.6;
+            margin: 0;
+            color: var(--ink);
+            background: var(--bg);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased
         }
 
         a {
-            color: inherit;
-            text-decoration: none;
+            color: inherit
         }
 
+        a:focus-visible {
+            outline: 3px solid #c18315;
+            outline-offset: 4px
+        }
 
-        /* =========================
-       NAVBAR
-    ========================= */
+        img {
+            max-width: 100%;
+            display: block
+        }
 
-        nav {
-            position: fixed;
+        h1,
+        h2,
+        h3,
+        p {
+            margin: 0
+        }
+
+        h1,
+        h2,
+        h3 {
+            line-height: 1.15;
+            letter-spacing: -.035em
+        }
+
+        p {
+            color: var(--muted)
+        }
+
+        .wrap {
+            width: min(1180px, calc(100% - 64px));
+            margin-inline: auto
+        }
+
+        .skip {
+            position: absolute;
+            top: -100px;
+            padding: 13px;
+            background: white;
+            z-index: 20
+        }
+
+        .skip:focus {
+            top: 10px;
+            left: 10px
+        }
+
+        .top {
+            position: sticky;
             top: 0;
-            width: 100%;
-            z-index: 1000;
-            background: rgba(11, 17, 32, 0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 10;
+            background: #fff;
+            border-bottom: 1px solid var(--line)
         }
 
-        .nav-container {
-            max-width: 1200px;
-            margin: auto;
-            padding: 18px 30px;
+        .nav {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
+            min-height: 72px;
+            gap: 20px;
+            flex-wrap: wrap
         }
 
-        .logo {
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            color: #ffffff;
-        }
-
-        .nav-links {
+        .brand {
             display: flex;
-            gap: 25px;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+            white-space: nowrap;
+            font-size: 15px;
+            font-weight: 700
+        }
+
+        .monogram {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: var(--navy);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+            letter-spacing: -.03em
+        }
+
+        .links {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            flex-wrap: wrap;
             font-size: 14px;
-            color: #9ca3af;
+            font-weight: 600
         }
 
-        .nav-links a {
-            transition: 0.2s;
+        .links a {
+            text-decoration: none;
+            color: #4b596a
         }
 
-        .nav-links a:hover {
-            color: #ffffff;
+        .links a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 5px
         }
 
-
-        /* =========================
-       HERO
-    ========================= */
+        .back {
+            padding: 9px 14px;
+            border: 1px solid var(--line);
+            border-radius: 8px
+        }
 
         .hero {
-            min-height: 100vh;
-            display: flex;
+            padding: 58px 0 56px;
+            background: linear-gradient(125deg, #fff 0%, var(--hero) 100%);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .breadcrumb {
+            display: inline-flex;
             align-items: center;
-            position: relative;
-            overflow: hidden;
-
-            background:
-                radial-gradient(circle at 80% 20%,
-                    rgba(37, 99, 235, 0.25),
-                    transparent 35%),
-                radial-gradient(circle at 20% 80%,
-                    rgba(14, 165, 233, 0.12),
-                    transparent 30%);
-        }
-
-        .hero-content {
-            max-width: 1200px;
-            margin: auto;
-            padding: 120px 30px 80px;
-            width: 100%;
-        }
-
-        .eyebrow {
-            color: #60a5fa;
-            text-transform: uppercase;
+            gap: 8px;
+            color: var(--muted);
             font-size: 13px;
+            margin-bottom: 30px;
+            text-decoration: none
+        }
+
+        .breadcrumb:hover {
+            text-decoration: underline
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+            gap: 54px;
+            align-items: center
+        }
+
+        .kicker {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            color: var(--accent);
             font-weight: 700;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
+            font-size: 13px;
+            letter-spacing: .075em;
+            text-transform: uppercase;
+            margin-bottom: 14px
         }
 
-        h1 {
-            font-size: clamp(42px, 7vw, 78px);
-            line-height: 1.05;
-            max-width: 850px;
-            margin-bottom: 25px;
-            color: #ffffff;
+        .kicker:before {
+            content: "";
+            width: 25px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 3px
         }
 
-        .hero-description {
-            max-width: 700px;
-            font-size: 20px;
-            color: #9ca3af;
-            margin-bottom: 35px;
+        .hero h1 {
+            font-size: clamp(36px, 4.4vw, 64px);
+            font-weight: 770;
+            letter-spacing: -.055em;
+            line-height: 1.04;
+            max-width: 15ch;
+            margin-bottom: 22px
         }
 
-        .buttons {
+        .hero .sub {
+            font-size: clamp(17px, 1.5vw, 20px);
+            line-height: 1.6;
+            max-width: 54ch
+        }
+
+        .actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 10px;
+            margin-top: 27px
         }
 
         .btn {
-            padding: 13px 22px;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 14px;
-            transition: 0.25s;
-            border: 1px solid transparent;
-        }
-
-        .btn-primary {
-            background: #2563eb;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #1d4ed8;
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            border-color: #374151;
-            color: #d1d5db;
-        }
-
-        .btn-secondary:hover {
-            background: #111827;
-        }
-
-
-        /* =========================
-       GENERAL
-    ========================= */
-
-        section {
-            padding: 100px 30px;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: auto;
-        }
-
-        .section-label {
-            color: #60a5fa;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-        }
-
-        h2 {
-            font-size: 38px;
-            line-height: 1.2;
-            color: #ffffff;
-            margin-bottom: 20px;
-        }
-
-        .section-intro {
-            max-width: 750px;
-            color: #9ca3af;
-            margin-bottom: 50px;
-            font-size: 17px;
-        }
-
-
-        /* =========================
-       PROJECT
-    ========================= */
-
-        .project {
-            background: #0f172a;
-        }
-
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
-        }
-
-        .card {
-            background: #111827;
-            border: 1px solid #1f2937;
-            border-radius: 12px;
-            padding: 30px;
-        }
-
-        .card h3 {
-            color: #ffffff;
-            margin-bottom: 12px;
-            font-size: 20px;
-        }
-
-        .card p {
-            color: #9ca3af;
-        }
-
-
-        /* =========================
-       DATA FLOW
-    ========================= */
-
-        .flow {
-            display: flex;
-            flex-wrap: wrap;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            margin-top: 45px;
+            gap: 10px;
+            padding: 13px 18px;
+            min-height: 46px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.4;
+            text-decoration: none;
+            transition: transform .18s, background .18s;
+            white-space: normal
         }
 
-        .flow-item {
-            background: #111827;
-            border: 1px solid #263244;
-            padding: 18px 22px;
-            border-radius: 10px;
-            font-weight: 600;
-            color: #dbeafe;
+        .btn:hover {
+            transform: translateY(-2px)
+        }
+
+        .primary {
+            color: white;
+            background: var(--accent)
+        }
+
+        .primary:hover {
+            filter: brightness(.9)
+        }
+
+        .secondary {
+            border: 1px solid #b9c5d0;
+            background: white;
+            color: var(--ink)
+        }
+
+        .secondary:hover {
+            background: #f3f5f7
+        }
+
+        .tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 24px
+        }
+
+        .tech span {
+            font-size: 12px;
+            font-weight: 650;
+            color: var(--accent);
+            background: var(--tint);
+            padding: 5px 10px;
+            border-radius: 5px
+        }
+
+        .visual {
+            padding: 22px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            box-shadow: 0 16px 50px #162a4210;
+            overflow: hidden
+        }
+
+        .visual-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 650;
+            margin-bottom: 18px
+        }
+
+        .visual-top strong {
+            color: var(--ink);
+            font-size: 14px
+        }
+
+        .visual img {
+            width: 100%;
+            height: auto;
+            border: 1px solid #dde4eb;
+            border-radius: 9px;
+            background: var(--tint)
+        }
+
+        .hero-photo {
+            aspect-ratio: 16/10;
+            object-fit: cover
+        }
+
+        .dash-img {
+            aspect-ratio: 16/10;
+            object-fit: contain
+        }
+
+        .visual figcaption,
+        .image-caption {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 11px
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1px;
+            background: var(--line);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-top: 34px
+        }
+
+        .stat {
+            background: white;
+            padding: 20px 18px;
+            min-width: 0
+        }
+
+        .stat strong {
+            display: block;
+            font-size: clamp(24px, 3vw, 34px);
+            font-weight: 760;
+            letter-spacing: -.045em;
+            color: var(--accent);
+            line-height: 1.18;
+            font-variant-numeric: tabular-nums
+        }
+
+        .stat span {
+            font-size: 13px;
+            color: var(--muted);
+            display: block;
+            margin-top: 7px
+        }
+
+        .section {
+            padding: 66px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .section.white {
+            background: #fff
+        }
+
+        .section h2 {
+            font-size: clamp(28px, 3vw, 42px);
+            font-weight: 750;
+            margin-bottom: 15px;
+            max-width: 27ch
+        }
+
+        .intro {
+            font-size: 17px;
+            max-width: 78ch;
+            margin-bottom: 28px
+        }
+
+        .overview {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+            gap: 38px;
+            align-items: start
+        }
+
+        .overview p+p {
+            margin-top: 14px
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            padding: 24px
+        }
+
+        .white .panel {
+            background: var(--bg)
+        }
+
+        .panel h3 {
+            font-size: 20px;
+            margin-bottom: 10px
+        }
+
+        .panel p,
+        .panel li {
+            font-size: 15px
+        }
+
+        .panel ul {
+            padding-left: 20px;
+            margin: 10px 0 0;
+            color: var(--muted)
+        }
+
+        .panel li+li {
+            margin-top: 8px
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px
+        }
+
+        .step {
+            background: #fff;
+            padding: 24px;
+            border: 1px solid var(--line);
+            border-top: 3px solid var(--accent);
+            border-radius: 12px
+        }
+
+        .step h3 {
+            font-size: 20px;
+            margin-bottom: 10px
+        }
+
+        .step p {
+            font-size: 15px
+        }
+
+        .step .step-label {
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 10px
+        }
+
+        .findings {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 24px
+        }
+
+        .finding {
+            padding: 23px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: white
+        }
+
+        .finding h3 {
+            font-size: 20px;
+            margin-bottom: 10px
+        }
+
+        .finding p {
+            font-size: 15px
+        }
+
+        .note {
+            margin-top: 22px;
+            border-left: 4px solid var(--accent);
+            padding: 16px 20px;
+            background: var(--tint);
+            border-radius: 0 8px 8px 0;
+            color: var(--ink);
+            font-size: 15px
+        }
+
+        .note strong {
+            display: block;
+            margin-bottom: 5px
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px
+        }
+
+        .resource {
+            display: flex;
+            gap: 13px;
+            align-items: start;
+            text-decoration: none;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            padding: 19px;
+            transition: background .18s, border .18s
+        }
+
+        .resource:hover {
+            border-color: var(--accent);
+            background: var(--tint)
+        }
+
+        .filetype {
+            font-size: 11px;
+            letter-spacing: .02em;
+            font-weight: 800;
+            color: var(--accent);
+            border: 1px solid var(--line);
+            padding: 6px;
+            border-radius: 5px;
+            min-width: 43px;
+            text-align: center
+        }
+
+        .resource-body {
+            flex: 1;
+            min-width: 0
+        }
+
+        .resource strong {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 6px
+        }
+
+        .resource p {
+            font-size: 13px
         }
 
         .arrow {
-            color: #60a5fa;
-            font-size: 22px;
+            color: var(--accent);
+            font-weight: 800
         }
 
-
-        /* =========================
-       ARCHITECTURE
-    ========================= */
-
-        .architecture-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 15px;
+        .footer {
+            background: var(--navy);
+            color: #fff;
+            padding: 28px 0
         }
 
-        .architecture-card {
-            background: #111827;
-            border: 1px solid #1f2937;
-            padding: 25px 18px;
-            border-radius: 10px;
-            text-align: center;
-        }
-
-        .architecture-card h3 {
-            color: #ffffff;
-            font-size: 16px;
-            margin-bottom: 8px;
-        }
-
-        .architecture-card p {
-            color: #9ca3af;
-            font-size: 13px;
-        }
-
-
-        /* =========================
-       MODEL
-    ========================= */
-
-        .model {
-            background: #0f172a;
-        }
-
-        .model-image {
-            margin-top: 40px;
-            background: #ffffff;
-            border-radius: 12px;
-            padding: 20px;
-            text-align: center;
-            overflow: hidden;
-        }
-
-        .model-image img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-            margin: auto;
-        }
-
-
-        /* =========================
-       SPRINTS
-    ========================= */
-
-        .sprints {
+        .footer .wrap {
             display: flex;
-            flex-direction: column;
-            gap: 60px;
-            margin-top: 40px;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap
         }
 
-        .sprint {
-            background: #111827;
-            border: 1px solid #1f2937;
-            border-radius: 14px;
-            padding: 30px;
-            overflow: hidden;
+        .footer p {
+            color: #cbd5e1;
+            font-size: 13px;
+            max-width: 78ch
         }
 
-        .sprint-header {
-            margin-bottom: 25px;
-        }
-
-        .sprint-number {
-            color: #60a5fa;
+        .footer a {
             font-size: 13px;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 8px;
+            text-underline-offset: 4px
         }
 
-        .sprint h3 {
-            color: #ffffff;
-            font-size: 27px;
-            margin-bottom: 10px;
-        }
-
-        .sprint-description {
-            color: #9ca3af;
-            margin-bottom: 25px;
-            max-width: 800px;
-        }
-
-        .sprint-content {
-            display: grid;
-            grid-template-columns: 1fr 1.7fr;
-            gap: 30px;
+        .footlinks {
+            display: flex;
             align-items: center;
+            gap: 16px;
+            flex-wrap: wrap
         }
 
-        .sprint ul {
-            list-style: none;
-            color: #9ca3af;
+        .figure-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 24px
         }
 
-        .sprint li {
-            margin-bottom: 10px;
+        .figure-card {
+            margin: 0;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden
         }
 
-        .sprint li::before {
-            content: "→ ";
-            color: #60a5fa;
-            font-weight: bold;
+        .figure-card a {
+            display: block;
+            background: var(--tint);
+            padding: 12px
         }
 
-        .dashboard-preview {
-            background: #020617;
-            border: 1px solid #263244;
-            border-radius: 10px;
-            overflow: hidden;
-            transition: 0.3s;
-        }
-
-        .dashboard-preview:hover {
-            transform: translateY(-4px);
-            border-color: #2563eb;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
-        }
-
-        .dashboard-preview img {
+        .figure-card img {
             width: 100%;
             height: auto;
-            display: block;
+            aspect-ratio: 16/10;
+            object-fit: contain;
+            background: #fff;
+            border-radius: 6px
         }
 
-        .dashboard-caption {
-            padding: 12px 15px;
-            color: #9ca3af;
+        .figure-card figcaption {
+            padding: 18px
+        }
+
+        .figure-card h3 {
+            font-size: 19px;
+            margin-bottom: 6px
+        }
+
+        .figure-card p {
+            font-size: 14px
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 24px
+        }
+
+        .data-label {
             font-size: 13px;
-            text-align: center;
-            background: #0b1120;
-        }
-
-
-        /* =========================
-       KPIs
-    ========================= */
-
-        .kpis {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            margin-top: 40px;
-        }
-
-        .kpi {
-            background: #111827;
-            border: 1px solid #1f2937;
-            border-radius: 12px;
-            padding: 30px 20px;
-            text-align: center;
-        }
-
-        .kpi-value {
-            color: #60a5fa;
-            font-size: 30px;
             font-weight: 700;
-            margin-bottom: 8px;
+            color: var(--ink);
+            margin-bottom: 8px
         }
 
-        .kpi-label {
-            color: #9ca3af;
-            font-size: 14px;
+        .bar-track {
+            background: #edf0f3;
+            border-radius: 5px;
+            height: 22px;
+            overflow: hidden;
+            display: flex
         }
 
-
-        /* =========================
-       DOCUMENTATION
-    ========================= */
-
-        .documentation {
-            background: #0f172a;
+        .bar-track span {
+            height: 100%;
+            display: block
         }
 
-        .docs-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin-top: 40px;
+        .distribution {
+            margin: 16px 0 6px
         }
 
-        .doc-card {
+        .legend {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.5
+        }
+
+        .legend b {
             display: block;
-            background: #111827;
-            border: 1px solid #1f2937;
-            border-radius: 12px;
-            padding: 30px;
-            transition: 0.25s;
+            color: var(--ink);
+            font-size: 18px
         }
 
-        .doc-card:hover {
-            transform: translateY(-4px);
-            border-color: #2563eb;
+        .viz-metric {
+            border-top: 1px solid var(--line);
+            margin-top: 20px;
+            padding-top: 16px;
+            display: flex;
+            gap: 14px;
+            align-items: baseline
         }
 
-        .doc-card h3 {
-            color: #ffffff;
-            margin-bottom: 10px;
+        .viz-metric b {
+            font-size: 38px;
+            letter-spacing: -.055em;
+            color: var(--accent);
+            line-height: 1
         }
 
-        .doc-card p {
-            color: #9ca3af;
-            font-size: 14px;
+        .viz-metric span {
+            font-size: 13px;
+            color: var(--muted)
         }
 
-
-        /* =========================
-       FOOTER
-    ========================= */
-
-        footer {
-            border-top: 1px solid #1f2937;
-            padding: 50px 30px;
+        .confusion {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 16px;
+            table-layout: fixed;
             text-align: center;
-            color: #6b7280;
+            font-size: 13px
         }
 
-        footer strong {
-            color: #d1d5db;
+        .confusion th,
+        .confusion td {
+            border: 2px solid white;
+            padding: 12px 5px;
+            overflow-wrap: anywhere
         }
 
+        .confusion th {
+            color: var(--muted);
+            font-size: 12px
+        }
 
-        /* =========================
-       RESPONSIVE
-    ========================= */
+        .confusion td {
+            font-weight: 750;
+            background: #eef1f4;
+            color: var(--ink);
+            font-size: 19px
+        }
 
-        @media (max-width: 900px) {
+        .confusion td.hit {
+            background: var(--tint);
+            color: var(--accent)
+        }
 
-            .architecture-grid {
-                grid-template-columns: repeat(2, 1fr);
+        .segments {
+            display: grid;
+            gap: 13px;
+            margin-top: 20px
+        }
+
+        .segment {
+            display: grid;
+            grid-template-columns: minmax(115px, 1.3fr) minmax(100px, 1fr) 48px;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px
+        }
+
+        .segment .track {
+            height: 12px;
+            background: #edf0f3;
+            border-radius: 4px;
+            overflow: hidden
+        }
+
+        .segment .track span {
+            display: block;
+            height: 100%;
+            background: var(--accent);
+            border-radius: 4px
+        }
+
+        .segment b {
+            text-align: right
+        }
+
+        .segment small {
+            display: block;
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .pipeline {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+            margin: 24px 0
+        }
+
+        .pipeline div {
+            border: 1px solid var(--line);
+            background: white;
+            border-radius: 10px;
+            padding: 15px 10px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 13px
+        }
+
+        .pipeline small {
+            display: block;
+            font-weight: 400;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 4px
+        }
+
+        .sim-math {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr;
+            gap: 8px;
+            align-items: center;
+            text-align: center;
+            margin: 20px 0
+        }
+
+        .sim-math b {
+            display: block;
+            font-size: 29px;
+            letter-spacing: -.04em;
+            color: var(--accent)
+        }
+
+        .sim-math span {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .sim-math .op {
+            font-size: 25px;
+            color: var(--muted)
+        }
+
+        .authors {
+            margin-top: 15px;
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        @media(max-width:900px) {
+            .wrap {
+                width: min(100% - 40px, 1180px)
             }
 
-            .kpis {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .sprint-content {
+            .hero-grid {
                 grid-template-columns: 1fr;
+                gap: 25px
             }
 
-            .docs-grid {
+            .hero h1 {
+                max-width: 20ch
+            }
+
+            .hero {
+                padding: 36px 0
+            }
+
+            .visual {
+                max-width: 650px
+            }
+
+            .overview {
                 grid-template-columns: 1fr;
+                gap: 20px
             }
 
-            .project-grid {
-                grid-template-columns: 1fr;
+            .nav {
+                min-height: 64px;
+                padding-block: 9px
             }
 
-            .nav-links {
-                display: none;
+            .links {
+                gap: 15px
+            }
+
+            .steps,
+            .findings,
+            .resource-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .stat-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .section {
+                padding: 48px 0
+            }
+
+            .pipeline {
+                grid-template-columns: repeat(3, minmax(0, 1fr))
             }
         }
 
-        @media (max-width: 600px) {
-
-            section {
-                padding: 75px 20px;
+        @media(max-width:560px) {
+            html {
+                scroll-padding-top: 132px
             }
 
-            .hero-content {
-                padding: 120px 20px 70px;
+            .wrap {
+                width: calc(100% - 32px)
             }
 
-            .architecture-grid {
-                grid-template-columns: 1fr;
+            .nav {
+                gap: 8px
             }
 
-            .kpis {
-                grid-template-columns: 1fr;
+            .brand {
+                font-size: 14px
             }
 
-            .flow {
-                flex-direction: column;
+            .links {
+                width: 100%;
+                justify-content: space-between;
+                gap: 6px;
+                font-size: 12px
             }
 
-            .arrow {
-                transform: rotate(90deg);
+            .back {
+                display: none
             }
 
-            .sprint {
-                padding: 20px;
+            .breadcrumb {
+                margin-bottom: 20px
             }
+
+            .hero h1 {
+                font-size: 36px
+            }
+
+            .hero .sub {
+                font-size: 16px
+            }
+
+            .hero-grid {
+                gap: 26px
+            }
+
+            .stat {
+                padding: 16px 12px
+            }
+
+            .stat strong {
+                font-size: 26px
+            }
+
+            .stat-grid {
+                margin-top: 23px
+            }
+
+            .steps,
+            .findings,
+            .resource-grid,
+            .two-col,
+            .figure-grid {
+                grid-template-columns: 1fr
+            }
+
+            .hero .actions {
+                gap: 8px
+            }
+
+            .btn {
+                padding: 12px 14px
+            }
+
+            .visual {
+                padding: 16px
+            }
+
+            .section {
+                padding: 38px 0
+            }
+
+            .section h2 {
+                font-size: 30px
+            }
+
+            .intro {
+                font-size: 16px
+            }
+
+            .pipeline {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .sim-math {
+                gap: 4px
+            }
+
+            .sim-math b {
+                font-size: 24px
+            }
+
+            .segment {
+                grid-template-columns: 1.35fr 1fr 35px;
+                gap: 6px
+            }
+
+            .segment small {
+                font-size: 11px
+            }
+
+            .footer .wrap {
+                align-items: start;
+                flex-direction: column
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            .btn,
+            .resource {
+                transition: none
+            }
+        }
+
+        :root {
+            --accent: #23598e;
+            --tint: #e5eefb;
+            --hero: #e8f0fb
         }
     </style>
-     
-
 </head>
 
-<body>
-
-    <!-- =========================
-     NAVIGATION
-========================= -->
-
-    <nav>
-
-         
-        <div class="nav-container">
-
-            <div class="logo">
-                BI & Sales Analytics
-            </div>
-
-            <div class="nav-links">
-
-                <a href="#project">
-                    Proyecto
-                </a>
-
-                <a href="#architecture">
-                    Arquitectura
-                </a>
-
-                <a href="#model">
-                    Modelo
-                </a>
-
-                <a href="#sprints">
-                    Sprints
-                </a>
-
-                <a href="#documentation">
-                    Documentación
-                </a>
-
-            </div>
-
+<body><a class="skip" href="#contenido">Ir al contenido</a>
+    <header class="top">
+        <div class="wrap nav"><a class="brand" href="https://github.com/MatiFasolato/MatiFasolato"><span
+                    class="monogram" aria-hidden="true">MF</span>Matías Fasolato</a>
+            <nav class="links" aria-label="Navegación del proyecto"><a href="#proyecto">Proyecto</a><a
+                    href="#metodologia">Metodología</a><a href="#resultados">Resultados</a><a
+                    href="#recursos">Recursos</a><a class="back"
+                    href="https://github.com/MatiFasolato/MatiFasolato">Portafolio ↗</a></nav>
         </div>
-         
-
-    </nav>
-
-    <!-- =========================
-     HERO
-========================= -->
-
-    <header class="hero">
-
-         
-        <div class="hero-content">
-
-            <div class="eyebrow">
-                Business Intelligence · Power BI · Salesforce
-            </div>
-
-            <h1>
-                Del dato al conocimiento.
-            </h1>
-
-            <p class="hero-description">
-                Una solución integral de Business Intelligence que transforma
-                datos comerciales provenientes de Salesforce en información
-                estratégica para la toma de decisiones.
-            </p>
-
-            <div class="buttons">
-
-                <a class="btn btn-primary" href="#project">
-                    Explorar proyecto
-                </a>
-
-                <a class="btn btn-secondary"
-                    href="https://github.com/MatiFasolato/business-intelligence-sales-analytics" target="_blank">
-                    Ver repositorio
-                </a>
-
-            </div>
-
-        </div>
-         
-
     </header>
-
-    <!-- =========================
-     PROJECT
-========================= -->
-
-    <section id="project" class="project">
-
-         
-        <div class="container">
-
-            <div class="section-label">
-                El proyecto
-            </div>
-
-            <h2>
-                De los datos operativos a las decisiones estratégicas.
-            </h2>
-
-            <p class="section-intro">
-                El proyecto surge de la necesidad de transformar información
-                dispersa del área comercial en conocimiento accionable.
-                Mediante una arquitectura de datos integrada y el desarrollo
-                de tableros interactivos, se construyó una solución orientada
-                al análisis descriptivo, diagnóstico y predictivo.
-            </p>
-
-            <div class="project-grid">
-
-                <div class="card">
-
-                    <h3>
-                        🎯 Objetivo
-                    </h3>
-
-                    <p>
-                        Diseñar e implementar una solución de Business Intelligence
-                        capaz de centralizar, transformar y analizar información
-                        comercial para apoyar una gestión basada en datos.
-                    </p>
-
+    <main id="contenido">
+        <section class="hero">
+            <div class="wrap"><a class="breadcrumb" href="https://github.com/MatiFasolato/MatiFasolato">← Volver al
+                    portafolio</a>
+                <div class="hero-grid">
+                    <div>
+                        <p class="kicker">Business Intelligence · Analytics</p>
+                        <h1>Inteligencia comercial con Power BI</h1>
+                        <p class="sub">Solución de BI para integrar información comercial de Salesforce, analizar
+                            oportunidades y convertirla en indicadores, visualizaciones y proyecciones de negocio.</p>
+                        <div class="tech" aria-label="Tecnologías"><span>Power BI</span><span>DAX</span><span>Power
+                                Query</span><span>Salesforce</span><span>Excel</span></div>
+                        <div class="actions"><a class="btn primary" href="#resultados">Ver dashboards <span
+                                    aria-hidden="true">↗</span></a><a class="btn secondary"
+                                href="https://github.com/MatiFasolato/business-intelligence-sales-analytics">Ver
+                                repositorio <span aria-hidden="true">↗</span></a></div>
+                    </div>
+                    <div class="visual">
+                        <div class="visual-top"><strong>Dashboard comercial</strong><span>Power BI · Sprint 1</span>
+                        </div><a
+                            href="https://matifasolato.github.io/business-intelligence-sales-analytics/assets/sprint-1-dashboard.png"
+                            aria-label="Ampliar captura del dashboard comercial"><img class="dash-img"
+                                src="https://matifasolato.github.io/business-intelligence-sales-analytics/assets/sprint-1-dashboard.png"
+                                alt="Captura del tablero descriptivo de ventas en Power BI"></a>
+                        <p class="image-caption">Captura real del proyecto · seleccioná la imagen para verla a tamaño
+                            completo</p>
+                    </div>
                 </div>
-
-                <div class="card">
-
-                    <h3>
-                        📊 Alcance
-                    </h3>
-
-                    <p>
-                        El análisis contempla oportunidades comerciales,
-                        ventas, productos, regiones, vendedores, objetivos
-                        y proyecciones para obtener una visión integral
-                        del desempeño del negocio.
-                    </p>
-
+                <div class="stat-grid">
+                    <div class="stat"><strong>USD 831 M</strong><span>Monto de oportunidades (ganadas y perdidas)</span>
+                    </div>
+                    <div class="stat"><strong>600</strong><span>Oportunidades ganadas</span></div>
+                    <div class="stat"><strong>111</strong><span>Oportunidades perdidas</span></div>
+                    <div class="stat"><strong>3</strong><span>Sprints de análisis</span></div>
                 </div>
-
             </div>
-
+        </section>
+        <section class="section white" id="proyecto">
+            <div class="wrap overview">
+                <div>
+                    <h2>El desafío</h2>
+                    <p class="intro">El desafío fue integrar información del área comercial y construir una visión
+                        analítica de oportunidades, productos, equipos, regiones y objetivos. El proyecto combina
+                        análisis descriptivo, diagnóstico y predictivo.</p>
+                    <p class="authors">Matías Fasolato · Justo Borrás · Wenceslao Tejerina · Bautista Torregiani ·
+                        Universidad Austral</p>
+                </div>
+                <div class="panel">
+                    <h3>Datos y alcance</h3>
+                    <p>Información comercial de Salesforce centralizada a través de SharePoint y Excel. Power Query
+                        permite transformar los datos y un modelo relacional en copo de nieve conecta hechos y
+                        dimensiones. DAX implementa medidas analíticas en Power BI.</p>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="metodologia">
+            <div class="wrap">
+                <h2>Metodología</h2>
+                <div class="pipeline" aria-label="Flujo de datos">
+                    <div>Salesforce<small>Origen</small></div>
+                    <div>SharePoint / Excel<small>Integración</small></div>
+                    <div>Power Query<small>ETL</small></div>
+                    <div>Modelo relacional<small>Hechos y dimensiones</small></div>
+                    <div>Power BI + DAX<small>KPIs y tableros</small></div>
+                </div>
+                <div class="steps">
+                    <article class="step">
+                        <h3>Descriptivo</h3>
+                        <p>Seguimiento de ventas, oportunidades, desempeño de vendedores y resultados por región y
+                            producto.</p>
+                    </article>
+                    <article class="step">
+                        <h3>Diagnóstico</h3>
+                        <p>Análisis ABC / Pareto y Market Basket Analysis para detectar concentración de negocio y
+                            afinidad de productos.</p>
+                    </article>
+                    <article class="step">
+                        <h3>Predictivo</h3>
+                        <p>Comparación de resultados reales y objetivos, análisis de desvíos y proyección comercial.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="section white" id="resultados">
+            <div class="wrap">
+                <h2>Resultados y aprendizajes</h2>
+                <div class="findings">
+                    <article class="finding">
+                        <h3>Visibilidad del negocio</h3>
+                        <p>Indicadores comerciales organizados en una visión unificada por período, región, producto y
+                            vendedor.</p>
+                    </article>
+                    <article class="finding">
+                        <h3>Afinidad entre productos</h3>
+                        <p>El análisis de canasta apoya la identificación de combinaciones relevantes para explorar
+                            oportunidades de cross-selling.</p>
+                    </article>
+                    <article class="finding">
+                        <h3>Planificación</h3>
+                        <p>Se comparan resultados con objetivos y proyecciones para identificar brechas que requieren
+                            seguimiento.</p>
+                    </article>
+                </div>
+                <div class="figure-grid">
+                    <figure class="figure-card"><a
+                            href="https://matifasolato.github.io/business-intelligence-sales-analytics/assets/sprint-1-dashboard.png"
+                            aria-label="Ampliar: Análisis descriptivo"><img loading="lazy"
+                                src="https://matifasolato.github.io/business-intelligence-sales-analytics/assets/sprint-1-dashboard.png"
+                                alt="Análisis descriptivo"></a>
+                        <figcaption>
+                            <h3>Análisis descriptivo</h3>
+                            <p>Seguimiento de ventas, oportunidades y desempeño comercial.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="figure-card"><a
+                            href="https://matifasolato.github.io/business-intelligence-sales-analytics/assets/sprint-2-dashboard.png"
+                            aria-label="Ampliar: Análisis diagnóstico"><img loading="lazy"
+                                src="https://matifasolato.github.io/business-intelligence-sales-analytics/assets/sprint-2-dashboard.png"
+                                alt="Análisis diagnóstico"></a>
+                        <figcaption>
+                            <h3>Análisis diagnóstico</h3>
+                            <p>Clasificación ABC, Pareto y afinidades entre productos.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="figure-card"><a
+                            href="https://matifasolato.github.io/business-intelligence-sales-analytics/assets/sprint-3-dashboard.png"
+                            aria-label="Ampliar: Análisis predictivo"><img loading="lazy"
+                                src="https://matifasolato.github.io/business-intelligence-sales-analytics/assets/sprint-3-dashboard.png"
+                                alt="Análisis predictivo"></a>
+                        <figcaption>
+                            <h3>Análisis predictivo</h3>
+                            <p>Objetivos, evolución de ventas y proyecciones.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="figure-card"><a
+                            href="https://matifasolato.github.io/business-intelligence-sales-analytics/documentation/data_model.png"
+                            aria-label="Ampliar: Modelo de datos"><img loading="lazy"
+                                src="https://matifasolato.github.io/business-intelligence-sales-analytics/documentation/data_model.png"
+                                alt="Modelo de datos"></a>
+                        <figcaption>
+                            <h3>Modelo de datos</h3>
+                            <p>Estructura de tablas de hechos y dimensiones que sustenta los indicadores.</p>
+                        </figcaption>
+                    </figure>
+                </div>
+                <div class="note"><strong>Alcance y limitaciones</strong>Los indicadores corresponden al dataset del
+                    proyecto académico. Las imágenes son capturas de los tableros; para explorar el archivo original se
+                    requiere Power BI Desktop. Se presenta el monto de oportunidades ganadas y perdidas, no ingresos
+                    netos.</div>
+            </div>
+        </section>
+        <section class="section" id="recursos">
+            <div class="wrap">
+                <h2>Documentación y código</h2>
+                <p class="intro">Accedé a los materiales originales del proyecto.</p>
+                <div class="resource-grid"><a class="resource"
+                        href="https://github.com/MatiFasolato/business-intelligence-sales-analytics/blob/main/documentation/architecture.md"><span
+                            class="filetype">MD</span>
+                        <div class="resource-body"><strong>Arquitectura técnica</strong>
+                            <p>Flujo de datos y componentes de la solución.</p>
+                        </div><span class="arrow" aria-hidden="true">↗</span>
+                    </a><a class="resource"
+                        href="https://github.com/MatiFasolato/business-intelligence-sales-analytics/blob/main/documentation/data_dictionary.md"><span
+                            class="filetype">MD</span>
+                        <div class="resource-body"><strong>Diccionario de datos</strong>
+                            <p>Tablas, dimensiones, hechos y variables.</p>
+                        </div><span class="arrow" aria-hidden="true">↗</span>
+                    </a><a class="resource"
+                        href="https://github.com/MatiFasolato/business-intelligence-sales-analytics/blob/main/reports/business_intelligence_report.pdf"><span
+                            class="filetype">PDF</span>
+                        <div class="resource-body"><strong>Informe completo</strong>
+                            <p>Metodología, documentación y resultados.</p>
+                        </div><span class="arrow" aria-hidden="true">↗</span>
+                    </a><a class="resource"
+                        href="https://github.com/MatiFasolato/business-intelligence-sales-analytics/blob/main/presentation/business_intelligence_presentation.pdf"><span
+                            class="filetype">PDF</span>
+                        <div class="resource-body"><strong>Presentación</strong>
+                            <p>Resumen del proyecto y los tres sprints.</p>
+                        </div><span class="arrow" aria-hidden="true">↗</span>
+                    </a><a class="resource"
+                        href="https://github.com/MatiFasolato/business-intelligence-sales-analytics/blob/main/powerbi/business_intelligence_sales_analytics.pbix"><span
+                            class="filetype">PBIX</span>
+                        <div class="resource-body"><strong>Archivo de Power BI</strong>
+                            <p>Archivo fuente en GitHub para descargar y abrir en Power BI Desktop.</p>
+                        </div><span class="arrow" aria-hidden="true">↗</span>
+                    </a><a class="resource"
+                        href="https://github.com/MatiFasolato/business-intelligence-sales-analytics"><span
+                            class="filetype">GIT</span>
+                        <div class="resource-body"><strong>Repositorio completo</strong>
+                            <p>Explorá los archivos y la documentación en GitHub.</p>
+                        </div><span class="arrow" aria-hidden="true">↗</span>
+                    </a></div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="wrap">
+            <div><strong>Matías Fasolato</strong>
+                <p>Portafolio de Ciencia de Datos · Universidad Austral</p>
+            </div>
+            <div class="footlinks"><a href="https://github.com/MatiFasolato/MatiFasolato">Volver al portafolio</a><a
+                    href="https://www.linkedin.com/in/matias-fasolato/">LinkedIn</a></div>
         </div>
-         
-
-    </section>
-
-    <!-- =========================
-     DATA FLOW
-========================= -->
-
-    <section>
-
-         
-        <div class="container">
-
-            <div class="section-label">
-                Del dato al conocimiento
-            </div>
-
-            <h2>
-                El recorrido de la información.
-            </h2>
-
-            <p class="section-intro">
-                El proyecto integra diferentes etapas de procesamiento para
-                convertir datos operativos en información útil para la toma
-                de decisiones.
-            </p>
-
-            <div class="flow">
-
-                <div class="flow-item">
-                    Salesforce
-                </div>
-
-                <div class="arrow">→</div>
-
-                <div class="flow-item">
-                    Integración
-                </div>
-
-                <div class="arrow">→</div>
-
-                <div class="flow-item">
-                    Power Query
-                </div>
-
-                <div class="arrow">→</div>
-
-                <div class="flow-item">
-                    Modelo de datos
-                </div>
-
-                <div class="arrow">→</div>
-
-                <div class="flow-item">
-                    Power BI
-                </div>
-
-                <div class="arrow">→</div>
-
-                <div class="flow-item">
-                    Insights
-                </div>
-
-                <div class="arrow">→</div>
-
-                <div class="flow-item">
-                    Decisiones
-                </div>
-
-            </div>
-
-        </div>
-         
-
-    </section>
-
-    <!-- =========================
-     ARCHITECTURE
-========================= -->
-
-    <section id="architecture" class="project">
-
-         
-        <div class="container">
-
-            <div class="section-label">
-                Arquitectura
-            </div>
-
-            <h2>
-                Una arquitectura orientada al análisis.
-            </h2>
-
-            <p class="section-intro">
-                Cada componente cumple una función específica dentro del
-                flujo de Business Intelligence, desde la extracción de los
-                datos hasta su visualización y análisis.
-            </p>
-
-            <div class="architecture-grid">
-
-                <div class="architecture-card">
-
-                    <h3>
-                        Salesforce
-                    </h3>
-
-                    <p>
-                        Fuente de datos comerciales y operativos.
-                    </p>
-
-                </div>
-
-                <div class="architecture-card">
-
-                    <h3>
-                        SharePoint / Excel
-                    </h3>
-
-                    <p>
-                        Centralización e integración de información.
-                    </p>
-
-                </div>
-
-                <div class="architecture-card">
-
-                    <h3>
-                        Power Query
-                    </h3>
-
-                    <p>
-                        Procesos de extracción, transformación y carga.
-                    </p>
-
-                </div>
-
-                <div class="architecture-card">
-
-                    <h3>
-                        Modelo relacional
-                    </h3>
-
-                    <p>
-                        Organización de hechos y dimensiones.
-                    </p>
-
-                </div>
-
-                <div class="architecture-card">
-
-                    <h3>
-                        Power BI + DAX
-                    </h3>
-
-                    <p>
-                        KPIs, análisis y visualización interactiva.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-         
-
-    </section>
-
-    <!-- =========================
-     DATA MODEL
-========================= -->
-
-    <section id="model" class="model">
-
-         
-        <div class="container">
-
-            <div class="section-label">
-                Modelo de datos
-            </div>
-
-            <h2>
-                La estructura detrás de los dashboards.
-            </h2>
-
-            <p class="section-intro">
-                La solución se construye sobre un modelo de datos que integra
-                tablas de hechos y dimensiones para permitir un análisis
-                consistente de las oportunidades, productos, vendedores,
-                cuentas, objetivos y variables temporales y geográficas.
-            </p>
-
-            <div class="model-image">
-
-                <img src="documentation/data_model.png" alt="Modelo relacional del proyecto de Business Intelligence">
-
-            </div>
-
-        </div>
-         
-
-    </section>
-
-    <!-- =========================
-     SPRINTS
-========================= -->
-
-    <section id="sprints">
-
-         
-        <div class="container">
-
-            <div class="section-label">
-                Metodología
-            </div>
-
-            <h2>
-                Tres etapas para entender y anticipar el negocio.
-            </h2>
-
-            <p class="section-intro">
-                El proyecto se desarrolló mediante una metodología ágil,
-                organizada en tres Sprints que evolucionan desde el análisis
-                descriptivo hacia el diagnóstico y la proyección.
-            </p>
-
-
-            <div class="sprints">
-
-
-                <!-- SPRINT 1 -->
-
-                <div class="sprint">
-
-                    <div class="sprint-header">
-
-                        <div class="sprint-number">
-                            Sprint 01 · Descriptivo
-                        </div>
-
-                        <h3>
-                            ¿Qué está pasando?
-                        </h3>
-
-                        <p class="sprint-description">
-                            Construcción de una visión general del negocio
-                            mediante el análisis de oportunidades, ventas,
-                            regiones y desempeño comercial.
-                        </p>
-
-                    </div>
-
-                    <div class="sprint-content">
-
-                        <div>
-
-                            <ul>
-
-                                <li>
-                                    Oportunidades por país
-                                </li>
-
-                                <li>
-                                    Ventas por producto y servicio
-                                </li>
-
-                                <li>
-                                    Ventas por región
-                                </li>
-
-                                <li>
-                                    Performance de vendedores
-                                </li>
-
-                                <li>
-                                    Oportunidades ganadas vs. perdidas
-                                </li>
-
-                            </ul>
-
-                        </div>
-
-                        <div class="dashboard-preview">
-
-                            <img src="assets/sprint-1-dashboard.png" alt="Dashboard correspondiente al Sprint 1">
-
-                            <div class="dashboard-caption">
-                                Dashboard · Análisis descriptivo
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- SPRINT 2 -->
-
-                <div class="sprint">
-
-                    <div class="sprint-header">
-
-                        <div class="sprint-number">
-                            Sprint 02 · Diagnóstico
-                        </div>
-
-                        <h3>
-                            ¿Por qué está pasando?
-                        </h3>
-
-                        <p class="sprint-description">
-                            Incorporación de herramientas analíticas para
-                            identificar los productos que impulsan el negocio
-                            y descubrir relaciones de afinidad entre ellos.
-                        </p>
-
-                    </div>
-
-                    <div class="sprint-content">
-
-                        <div>
-
-                            <ul>
-
-                                <li>
-                                    Análisis ABC / Pareto
-                                </li>
-
-                                <li>
-                                    Clasificación de productos
-                                </li>
-
-                                <li>
-                                    Market Basket Analysis
-                                </li>
-
-                                <li>
-                                    Afinidad entre productos
-                                </li>
-
-                                <li>
-                                    Oportunidades de cross-selling
-                                </li>
-
-                            </ul>
-
-                        </div>
-
-                        <div class="dashboard-preview">
-
-                            <img src="assets/sprint-2-dashboard.png" alt="Dashboard correspondiente al Sprint 2">
-
-                            <div class="dashboard-caption">
-                                Dashboard · Análisis diagnóstico
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- SPRINT 3 -->
-
-                <div class="sprint">
-
-                    <div class="sprint-header">
-
-                        <div class="sprint-number">
-                            Sprint 03 · Predictivo
-                        </div>
-
-                        <h3>
-                            ¿Qué puede pasar?
-                        </h3>
-
-                        <p class="sprint-description">
-                            Incorporación de herramientas de control y
-                            proyección para anticipar el comportamiento
-                            futuro del negocio y apoyar la planificación.
-                        </p>
-
-                    </div>
-
-                    <div class="sprint-content">
-
-                        <div>
-
-                            <ul>
-
-                                <li>
-                                    Cumplimiento de objetivos
-                                </li>
-
-                                <li>
-                                    Ventas reales vs. esperadas
-                                </li>
-
-                                <li>
-                                    Análisis de desvíos
-                                </li>
-
-                                <li>
-                                    Proyección de ventas
-                                </li>
-
-                                <li>
-                                    Planificación estratégica
-                                </li>
-
-                            </ul>
-
-                        </div>
-
-                        <div class="dashboard-preview">
-
-                            <img src="assets/sprint-3-dashboard.png" alt="Dashboard correspondiente al Sprint 3">
-
-                            <div class="dashboard-caption">
-                                Dashboard · Análisis predictivo
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-            </div>
-
-        </div>
-         
-
-    </section>
-
-    <!-- =========================
-     KPIs
-========================= -->
-
-    <section class="project">
-
-         
-        <div class="container">
-
-            <div class="section-label">
-                Principales indicadores
-            </div>
-
-            <h2>
-                KPIs para monitorear el desempeño comercial.
-            </h2>
-
-            <p class="section-intro">
-                Los indicadores sintetizan el estado del negocio y permiten
-                evaluar el rendimiento comercial desde diferentes perspectivas.
-            </p>
-
-            <div class="kpis">
-
-
-                <div class="kpi">
-
-                    <div class="kpi-value">
-                        USD 831M
-                    </div>
-
-                    <div class="kpi-label">
-                        Monto total de ventas
-                    </div>
-
-                </div>
-
-
-                <div class="kpi">
-
-                    <div class="kpi-value">
-                        55,98%
-                    </div>
-
-                    <div class="kpi-label">
-                        Tasa de conversión
-                    </div>
-
-                </div>
-
-
-                <div class="kpi">
-
-                    <div class="kpi-value">
-                        USD 1,17M
-                    </div>
-
-                    <div class="kpi-label">
-                        Ticket promedio
-                    </div>
-
-                </div>
-
-
-                <div class="kpi">
-
-                    <div class="kpi-value">
-                        600
-                    </div>
-
-                    <div class="kpi-label">
-                        Oportunidades ganadas
-                    </div>
-
-                </div>
-
-
-            </div>
-
-        </div>
-         
-
-    </section>
-
-    <!-- =========================
-     DOCUMENTATION
-========================= -->
-
-    <section id="documentation" class="documentation">
-
-         
-        <div class="container">
-
-            <div class="section-label">
-                Documentación
-            </div>
-
-            <h2>
-                Explorar el proyecto.
-            </h2>
-
-            <p class="section-intro">
-                Accedé a la documentación técnica, el informe académico,
-                la presentación y los recursos utilizados para desarrollar
-                la solución de Business Intelligence.
-            </p>
-
-            <div class="docs-grid">
-
-
-                <a class="doc-card" href="documentation/architecture.md">
-
-                    <h3>
-                        🏗️ Arquitectura
-                    </h3>
-
-                    <p>
-                        Flujo de datos, componentes y arquitectura
-                        general de la solución.
-                    </p>
-
-                </a>
-
-
-                <a class="doc-card" href="documentation/data_dictionary.md">
-
-                    <h3>
-                        🗂️ Diccionario de datos
-                    </h3>
-
-                    <p>
-                        Descripción de las tablas, dimensiones,
-                        hechos y variables utilizadas.
-                    </p>
-
-                </a>
-
-
-                <a class="doc-card" href="reports/business_intelligence_report.pdf">
-
-                    <h3>
-                        📄 Informe completo
-                    </h3>
-
-                    <p>
-                        Documentación detallada del desarrollo,
-                        metodología y resultados del proyecto.
-                    </p>
-
-                </a>
-
-
-                <a class="doc-card" href="presentation/business_intelligence_presentation.pdf">
-
-                    <h3>
-                        🎞️ Presentación
-                    </h3>
-
-                    <p>
-                        Presentación utilizada para exponer el proyecto
-                        y sus principales resultados.
-                    </p>
-
-                </a>
-
-
-                <a class="doc-card" href="powerbi/business_intelligence_sales_analytics.pbix">
-
-                    <h3>
-                        📊 Archivo Power BI
-                    </h3>
-
-                    <p>
-                        Archivo fuente utilizado para desarrollar
-                        el modelo y los dashboards.
-                    </p>
-
-                </a>
-
-
-                <a class="doc-card" href="https://github.com/MatiFasolato/business-intelligence-sales-analytics"
-                    target="_blank">
-
-                    <h3>
-                        💻 Repositorio
-                    </h3>
-
-                    <p>
-                        Accedé al repositorio completo y explorá
-                        todos los archivos del proyecto.
-                    </p>
-
-                </a>
-
-
-            </div>
-
-        </div>
-         
-
-    </section>
-
-    <!-- =========================
-     FOOTER
-========================= -->
-
-    <footer>
-
-         
-        <p>
-            <strong>
-                Business Intelligence & Sales Analytics
-            </strong>
-        </p>
-
-        <p>
-            Taller de Resolución de Problemas II ·
-            Licenciatura en Ciencia de Datos ·
-            Universidad Austral
-        </p>
-
-        <p style="margin-top: 15px;">
-            Fasolato, Matías ·
-            Borrás, Justo ·
-            Tejerina, Wenceslao ·
-            Torregiani, Bautista
-        </p>
-         
-
     </footer>
-
 </body>
 
 </html>
